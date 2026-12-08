@@ -1,0 +1,13 @@
+[project]
+name = "sql-agent-eval"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.165.2",
+    "langchain>=1.5.2",
+    "langgraph>=1.2.25",
+    "langsmith>=0.16.10",
+    "pydantic-settings>=2.16.4",
+]
