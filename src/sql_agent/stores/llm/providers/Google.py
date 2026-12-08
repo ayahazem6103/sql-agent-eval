@@ -20,7 +20,7 @@ ROLE_MAP: Dict[MessageSender, str] = {
 }
 
 
-class GoogleGeminiProvider(LLMInterface):
+class GoogleProvider(LLMInterface):
     def __init__(
         self,
         api_key: SecretStr,

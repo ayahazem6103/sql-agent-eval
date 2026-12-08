@@ -1,7 +1,7 @@
 from pydantic import SecretStr
 from .LLMEnum import LLMProviderName
 from .LLMInterface import LLMInterface
-from .providers import GoogleGeminiProvider, OpenAIGbtProvider, AnthropicProvider
+from .providers import GoogleProvider, OpenAIProvider, AnthropicProvider
 
 
 class LLMProviderFactory:
@@ -29,9 +29,9 @@ class LLMProviderFactory:
         mi = self.default_max_input_tokens
         mo = self.default_max_output_tokens
         if provider_name == LLMProviderName.GOOGLE_GEMINI:
-            return GoogleGeminiProvider(api_key=api_key, default_temperature=t, default_max_input_tokens=mi, default_max_output_tokens=mo)
+            return GoogleProvider(api_key=api_key, default_temperature=t, default_max_input_tokens=mi, default_max_output_tokens=mo)
         elif provider_name == LLMProviderName.OPEN_AI:
-            return OpenAIGbtProvider(api_key=api_key, default_temperature=t, default_max_input_tokens=mi, default_max_output_tokens=mo)
+            return OpenAIProvider(api_key=api_key, default_temperature=t, default_max_input_tokens=mi, default_max_output_tokens=mo)
         elif provider_name == LLMProviderName.ANTHROPIC:
             return AnthropicProvider(api_key=api_key, default_temperature=t, default_max_input_tokens=mi, default_max_output_tokens=mo)
         raise ValueError(f"Unknown provider: {provider_name}")

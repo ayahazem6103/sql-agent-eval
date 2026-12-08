@@ -22,7 +22,7 @@ ROLE_MAP: Dict[MessageSender, str] = {
 }
 
 
-class OpenAIGbtProvider(LLMInterface):
+class OpenAIProvider(LLMInterface):
     def __init__(
         self,
         api_key: SecretStr,
