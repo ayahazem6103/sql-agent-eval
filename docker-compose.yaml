@@ -1,0 +1,73 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: src/sql_agent/Dockerfile
+    container_name: sql-agent-api
+    ports:
+      - "8000:8000"
+    environment:
+      PG_DB_HOST: db
+      PG_DB_PORT: "5432"
+      PG_DB_NAME: ${PG_DB_NAME:?PG_DB_NAME is required}
+      PG_DB_USER: ${PG_DB_USER:?PG_DB_USER is required}
+      PG_DB_PASS: ${PG_DB_PASS:?PG_DB_PASS is required}
+    networks:
+      - sql_agent
+    volumes:
+      - sql_agent_api_assets:/app/assets
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f" , "http://api:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+
+  interface:
+    build:
+      context: .
+      dockerfile: interface/Dockerfile
+    container_name: sql-agent-interface
+    ports:
+      - "8501:8501"
+    environment:
+      SQL_AGENT_API_URL:  ${SQL_AGENT_API_URL:? http://api:8000}
+    networks:
+      - sql_agent
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:14
+    container_name: sql-agent-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${PG_DB_USER:?PG_DB_USER is required}
+      POSTGRES_PASSWORD: ${PG_DB_PASS:?PG_DB_PASS is required}
+      POSTGRES_DB: ${PG_DB_NAME:?PG_DB_NAME is required}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    networks:
+      - sql_agent
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_DB_USER} -d ${PG_DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+networks:
+  sql_agent:
+
+volumes:
+  sql_agent_api_assets:
+  sql_agent_postgres_data:
