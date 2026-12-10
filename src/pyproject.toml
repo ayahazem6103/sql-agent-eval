@@ -1,5 +1,5 @@
 [project]
-name = "sql-agent-eval"
+name = "sql-agent-backend"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -13,9 +13,5 @@ dependencies = [
     "langsmith>=0.16.10",
     "openai>=3.66.0",
     "pydantic-settings>=2.16.4",
-]
-
-[dependency-groups]
-dev = [
-    "pyright>=1.1.414",
+    "uvicorn>=0.56.0",
 ]

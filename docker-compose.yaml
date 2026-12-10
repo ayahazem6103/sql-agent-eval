@@ -1,8 +1,8 @@
 services:
   api:
     build:
-      context: .
-      dockerfile: src/sql_agent/Dockerfile
+      context: src
+      dockerfile: sql_agent/Dockerfile
     container_name: sql-agent-api
     ports:
       - "8000:8000"
@@ -20,7 +20,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    
+
     healthcheck:
       test: ["CMD", "curl", "-f" , "http://api:8000/health"]
       interval: 30s
@@ -31,13 +31,13 @@ services:
 
   interface:
     build:
-      context: .
-      dockerfile: interface/Dockerfile
+      context: interface
+      dockerfile: Dockerfile
     container_name: sql-agent-interface
     ports:
       - "8501:8501"
     environment:
-      SQL_AGENT_API_URL:  ${SQL_AGENT_API_URL:? http://api:8000}
+      SQL_AGENT_API_URL: ${SQL_AGENT_API_URL:-http://api:8000}
     networks:
       - sql_agent
     depends_on:
@@ -70,4 +70,4 @@ networks:
 
 volumes:
   sql_agent_api_assets:
-  sql_agent_postgres_data:
+  db-data:

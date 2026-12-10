@@ -10,13 +10,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
-COPY src/sql_agent/requirements.txt ./requirements.txt
+COPY sql_agent/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY pyproject.toml ./
-COPY src/ ./src/
-COPY databases/ ./databases/
-COPY src/sql_agent/docker-entrypoint.sh /docker-entrypoint.sh
+COPY . ./src/
+COPY sql_agent/docker-entrypoint.sh /docker-entrypoint.sh
 
 RUN chmod +x /docker-entrypoint.sh
 
